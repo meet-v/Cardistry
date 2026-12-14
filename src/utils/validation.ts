@@ -18,7 +18,10 @@ export function safeColor(value: unknown, fallback: string): string {
 export function safeAppearance(input: unknown, fallback: AppearanceConfig): AppearanceConfig {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return { ...fallback };
   const raw = input as Record<string, unknown>;
-  const bool = (key: keyof AppearanceConfig): boolean => typeof raw[key] === 'boolean' ? raw[key] as boolean : fallback[key] as boolean;
+  const bool = (key: keyof AppearanceConfig): boolean => {
+    const value = raw[key];
+    return typeof value === 'boolean' ? value : fallback[key] as boolean;
+  };
   const overflow = (key: 'horizontalOverflow' | 'verticalOverflow'): 'auto' | 'hidden' | 'visible' =>
     raw[key] === 'hidden' || raw[key] === 'visible' || raw[key] === 'auto' ? raw[key] : fallback[key];
   const tileStyle: TileStyle = raw.tileStyle === 'strict' || raw.tileStyle === 'content' ? raw.tileStyle : fallback.tileStyle;
@@ -61,8 +64,8 @@ function validateCell(value: unknown, rows: number, columns: number): value is G
   return typeof cell.card === 'string' && /^[a-zA-Z0-9_-]+$/.test(cell.card)
     && isPositiveInteger(cell.row) && isPositiveInteger(cell.column)
     && isPositiveInteger(rowSpan) && isPositiveInteger(columnSpan)
-    && (cell.row as number) + (rowSpan as number) - 1 <= rows
-    && (cell.column as number) + (columnSpan as number) - 1 <= columns;
+    && (cell.row) + (rowSpan) - 1 <= rows
+    && (cell.column) + (columnSpan) - 1 <= columns;
 }
 
 export function validateLayout(value: unknown): { layout: LayoutConfig | null; errors: string[] } {

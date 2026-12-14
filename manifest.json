@@ -2,7 +2,7 @@
   "id": "cardistry",
   "name": "Cardistry",
   "version": "0.1.0",
-  "minAppVersion": "1.5.0",
+  "minAppVersion": "1.13.0",
   "description": "Render Markdown content as configurable, responsive card layouts.",
   "author": "Meet Vekaria",
   "authorUrl": "https://github.com/meet-v",

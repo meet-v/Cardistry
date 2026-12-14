@@ -1,6 +1,6 @@
 import esbuild from 'esbuild';
 import process from 'node:process';
-import builtins from 'builtin-modules';
+import { builtinModules } from "node:module";
 
 const production = process.argv.includes('production');
 
@@ -16,8 +16,8 @@ const context = await esbuild.context({
   external: [
     'obsidian',
     'electron',
-    ...builtins,
-    ...builtins.map((name) => `node:${name}`)
+    ...builtinModules,
+    ...builtinModules.map((name) => `node:${name}`)
   ],
   logLevel: 'info'
 });
