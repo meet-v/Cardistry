@@ -2,7 +2,7 @@
 
 Cardistry renders Markdown content as configurable, read-only card layouts in Obsidian. Each `cardistry` fenced block can define its own grid and override visual defaults configured in **Settings → Cardistry**.
 
-![Plugin Demo](./examples/demo.gif)]]
+![Plugin Demo](./examples/demo.gif)
 
 ## Features
 
